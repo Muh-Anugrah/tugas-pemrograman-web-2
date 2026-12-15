@@ -12,3 +12,4 @@ Route::get('/music/create', [MusicController::class, 'create'])->name('music.cre
 Route::post('/music/store', [MusicController::class, 'store'])->name('music.store');
 Route::get('/music/{music}/edit', [MusicController::class, 'edit'])->name('music.edit');
 Route::post('/music/{music}/update', [MusicController::class, 'update'])->name('music.update');
+Route::delete('/music/{music}', [MusicController::class, 'destroy'])->name('music.destroy');

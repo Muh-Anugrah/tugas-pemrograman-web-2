@@ -10,7 +10,7 @@ class MusicController extends Controller
     /**
      * Display a listing of the resource.
      */
-public function index()
+    public function index()
     {
         return view('music.index', [
             'title' => 'Koleksi Musik',
@@ -24,14 +24,14 @@ public function index()
     public function create()
     {
         return view('music.create', [
-            'title' => 'Tambah Koleksi Musik'
+            'title' => 'Tambah Koleksi Musik',
         ]);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-public function store(Request $request)
+    public function store(Request $request)
     {
         $validated = $request->validate(
             [
@@ -104,8 +104,10 @@ public function store(Request $request)
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Music $music)
     {
-        //
+        $music->delete();
+
+        return to_route('music.index')->withSuccess('Data koleksi musik berhasil dihapus');
     }
 }

@@ -34,6 +34,11 @@
                     <td>{{ $music->release_year }}</td>
                     <td>
                         <a class="btn btn-secondary btn-sm" href="{{ route('music.edit', $music) }}" role="button">Edit</a>
+                        <form method="POST" action="{{ route('music.destroy', $music) }}" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</button>
+                        </form>
                     </td>
                 </tr>
             @endforeach
