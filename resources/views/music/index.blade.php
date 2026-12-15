@@ -3,5 +3,32 @@
         {{ $title }}
     </x-slot>
 
-    <a class="btn btn-dark" href="/music/create" role="button">Tambah Koleksi Musik</a>
+    <a class="btn btn-dark mb-3" href="{{ route('music.create') }}" role="button">Tambah Koleksi Musik</a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Judul Lagu</th>
+                <th scope="col">Artis</th>
+                <th scope="col">Album</th>
+                <th scope="col">Genre</th>
+                <th scope="col">Tahun Rilis</th>
+                <th scope="col">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($musics as $music)
+                <tr>
+                    <th scope="row">{{ $loop->iteration }}</th>
+                    <td>{{ $music->title }}</td>
+                    <td>{{ $music->artist }}</td>
+                    <td>{{ $music->album }}</td>
+                    <td>{{ $music->genre }}</td>
+                    <td>{{ $music->release_year }}</td>
+                    <td></td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
 </x-app>
