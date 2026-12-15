@@ -10,11 +10,11 @@ class MusicController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+public function index()
     {
         return view('music.index', [
             'title' => 'Koleksi Musik',
-            'musics' => Music::all()
+            'musics' => Music::latest()->get(),
         ]);
     }
 
@@ -31,9 +31,28 @@ class MusicController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+public function store(Request $request)
     {
-        //
+        $validated = $request->validate(
+            [
+                'title' => 'required',
+                'artist' => 'required',
+                'album' => 'required',
+                'genre' => 'required',
+                'release_year' => 'required',
+            ],
+            [
+                'title.required'        => 'Judul lagu wajib di input',
+                'artist.required'       => 'Artis wajib di input',
+                'album.required'        => 'Album wajib di input',
+                'genre.required'        => 'Genre wajib di input',
+                'release_year.required' => 'Tahun rilis wajib di input',
+            ]
+        );
+
+        Music::create($validated);
+
+        return redirect('/music');
     }
 
     /**

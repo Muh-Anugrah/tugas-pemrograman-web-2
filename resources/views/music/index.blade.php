@@ -4,8 +4,7 @@
     </x-slot>
 
     <a class="btn btn-dark mb-3" href="{{ route('music.create') }}" role="button">Tambah Koleksi Musik</a>
-
-    <table class="table">
+    <table class="table table-bordered border-dark table-hover">
         <thead>
             <tr>
                 <th scope="col">#</th>
