@@ -3,7 +3,14 @@
         {{ $title }}
     </x-slot>
 
+    @if(session('success'))
+        <div class="alert alert-success" role="alert">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <a class="btn btn-dark mb-3" href="{{ route('music.create') }}" role="button">Tambah Koleksi Musik</a>
+
     <table class="table table-bordered border-dark table-hover">
         <thead>
             <tr>
@@ -25,7 +32,9 @@
                     <td>{{ $music->album }}</td>
                     <td>{{ $music->genre }}</td>
                     <td>{{ $music->release_year }}</td>
-                    <td></td>
+                    <td>
+                        <a class="btn btn-secondary btn-sm" href="{{ route('music.edit', $music) }}" role="button">Edit</a>
+                    </td>
                 </tr>
             @endforeach
         </tbody>
